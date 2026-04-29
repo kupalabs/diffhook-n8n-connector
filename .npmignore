@@ -1,0 +1,17 @@
+.github
+.vscode
+.idea
+node_modules
+nodes
+credentials
+gulpfile.js
+tsconfig.json
+.eslintrc.js
+.eslintrc.prepublish.js
+.prettierrc.js
+.editorconfig
+.gitignore
+**/*.spec.ts
+**/*.test.ts
+src
+*.tsbuildinfo

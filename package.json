@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-diffhook",
+  "version": "0.1.0",
+  "description": "n8n trigger node for DiffHook — monitor any webpage, JSON API, RSS feed, or sitemap for changes and pipe events into your workflow.",
+  "keywords": [
+    "n8n-community-node-package",
+    "diffhook",
+    "monitoring",
+    "webhook",
+    "change-detection",
+    "rss",
+    "sitemap"
+  ],
+  "license": "MIT",
+  "homepage": "https://diffhook.com",
+  "author": {
+    "name": "kupalabs",
+    "url": "https://diffhook.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kupalabs/n8n-nodes-diffhook.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/DiffHookApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/DiffHookTrigger/DiffHookTrigger.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "~7.15",
+    "eslint": "^8.56.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "gulp": "^5.0.0",
+    "n8n-workflow": "*",
+    "prettier": "^3.3.2",
+    "typescript": "^5.5.3"
+  }
+}
