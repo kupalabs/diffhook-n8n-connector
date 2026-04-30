@@ -1,0 +1,19 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n-dev
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_RUNNERS_ENABLED=true
+      - N8N_LOG_LEVEL=info
+      # uncomment for ngrok:
+      # - WEBHOOK_URL=https://abcd-1234.ngrok-free.app
+      # - N8N_HOST=abcd-1234.ngrok-free.app
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - .:/home/node/.n8n/custom/n8n-nodes-diffhook
+    command: start --tunnel
+
+volumes:
+  n8n_data:

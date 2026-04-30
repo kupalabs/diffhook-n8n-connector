@@ -12,10 +12,10 @@
     "sitemap"
   ],
   "license": "MIT",
-  "homepage": "https://diffhook.com",
+  "homepage": "https://www.diffhook.com",
   "author": {
     "name": "kupalabs",
-    "url": "https://diffhook.com"
+    "url": "https://www.diffhook.com"
   },
   "repository": {
     "type": "git",
@@ -28,6 +28,9 @@
     "format": "prettier nodes credentials --write",
     "lint": "eslint nodes credentials package.json",
     "lintfix": "eslint nodes credentials package.json --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json"
   },
   "files": [
@@ -46,12 +49,15 @@
     "n8n-workflow": "*"
   },
   "devDependencies": {
+    "@types/node": "^25.6.0",
     "@typescript-eslint/parser": "~7.15",
+    "@vitest/coverage-v8": "^4.1.5",
     "eslint": "^8.56.0",
     "eslint-plugin-n8n-nodes-base": "^1.16.3",
     "gulp": "^5.0.0",
     "n8n-workflow": "*",
     "prettier": "^3.3.2",
-    "typescript": "^5.5.3"
+    "typescript": "^5.5.3",
+    "vitest": "^4.1.5"
   }
 }

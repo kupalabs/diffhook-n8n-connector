@@ -14,4 +14,7 @@ tsconfig.json
 **/*.spec.ts
 **/*.test.ts
 src
+test
+vitest.config.ts
+coverage
 *.tsbuildinfo

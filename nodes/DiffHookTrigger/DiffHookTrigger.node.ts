@@ -1,3 +1,4 @@
+import { URL } from 'url';
 import {
 	IDataObject,
 	IHookFunctions,
@@ -5,8 +6,8 @@ import {
 	INodeType,
 	INodeTypeDescription,
 	IWebhookResponseData,
+	JsonObject,
 	NodeApiError,
-	NodeConnectionType,
 	NodeOperationError,
 	IHttpRequestMethods,
 	IHttpRequestOptions,
@@ -48,7 +49,7 @@ export class DiffHookTrigger implements INodeType {
 			name: 'DiffHook Trigger',
 		},
 		inputs: [],
-		outputs: [NodeConnectionType.Main],
+		outputs: ['main'],
 		credentials: [
 			{
 				name: 'diffHookApi',
@@ -77,15 +78,6 @@ export class DiffHookTrigger implements INodeType {
 					{ name: 'RSS Feed', value: 'rss', description: 'RSS / Atom feed item tracking' },
 					{ name: 'Sitemap', value: 'sitemap', description: 'sitemap.xml URL discovery' },
 				],
-			},
-			{
-				displayName: 'Label',
-				name: 'label',
-				type: 'string',
-				default: '',
-				required: true,
-				placeholder: 'Pricing page',
-				description: 'Human-readable name shown in the DiffHook dashboard and logs.',
 			},
 			{
 				displayName: 'URL',
@@ -300,8 +292,8 @@ function buildMonitorBody(
 	monitorType: keyof typeof MONITOR_PATHS,
 	webhookUrl: string,
 ): IDataObject {
-	const label = this.getNodeParameter('label') as string;
 	const url = this.getNodeParameter('url') as string;
+	const label = generateLabel(url);
 	const intervalMinutes = this.getNodeParameter('intervalMinutes') as number;
 	const alertMode = this.getNodeParameter('alertMode') as string;
 
@@ -355,6 +347,34 @@ function buildMonitorBody(
 	return body;
 }
 
+const LABEL_MAX_LENGTH = 20;
+
+export function generateLabel(rawUrl: string): string {
+	const trimmed = (rawUrl ?? '').trim();
+	if (!trimmed) return 'Untitled monitor';
+
+	let host = '';
+	let path = '';
+	try {
+		const parsed = new URL(/^[a-z][a-z0-9+\-.]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+		host = parsed.hostname.replace(/^www\./i, '');
+		path = parsed.pathname.replace(/\/+$/, '');
+	} catch {
+		return truncateLabel(trimmed);
+	}
+
+	if (!host) return truncateLabel(trimmed);
+
+	const firstSegment = path.split('/').filter(Boolean)[0];
+	const candidate = firstSegment ? `${host}/${firstSegment}` : host;
+	return truncateLabel(candidate);
+}
+
+function truncateLabel(value: string): string {
+	if (value.length <= LABEL_MAX_LENGTH) return value;
+	return `${value.slice(0, LABEL_MAX_LENGTH - 1)}…`;
+}
+
 async function diffHookRequest(
 	this: IHookFunctions,
 	method: IHttpRequestMethods,
@@ -383,7 +403,7 @@ async function diffHookRequest(
 	try {
 		return await this.helpers.httpRequest(options);
 	} catch (error) {
-		throw new NodeApiError(this.getNode(), error as IDataObject);
+		throw new NodeApiError(this.getNode(), error as JsonObject);
 	}
 }
 
